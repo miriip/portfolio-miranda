@@ -1,6 +1,8 @@
 import { Github, Linkedin, Mail, Flame } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Footer = () => {
+    const { t } = useLanguage();
     return (
         <footer className="py-12 border-t border-primary/10 text-center relative z-10 overflow-hidden">
             {/* Decoración sutil superior para efecto 'glow' */}
@@ -14,9 +16,9 @@ const Footer = () => {
                 </div>
 
                 <p className="text-light/40 text-sm flex flex-wrap items-center justify-center gap-2">
-                    &copy; {new Date().getFullYear()} Diseñado y desarrollado con
+                    &copy; {new Date().getFullYear()} {t.footer.builtWith}
                     <Flame size={14} className="text-primary animate-pulse" fill="currentColor" />
-                    por <span className="text-light/80 font-medium">Miranda Julieta Guerra</span>.
+                    {t.footer.by} <span className="text-light/80 font-medium">Miranda Julieta Guerra</span>.
                 </p>
             </div>
 

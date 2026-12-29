@@ -1,34 +1,32 @@
 import { motion } from 'framer-motion';
 import { BarChart3, BrainCircuit, ExternalLink, LineChart, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Certifications = () => {
+    const { t } = useLanguage();
     const certifications = [
         {
-            title: "Power BI",
+            ...t.certifications.powerBi,
             issuer: "Santander Open Academy",
-            date: "Dic. 2026",
-            description: "Conexión de orígenes de datos, limpieza y transformación con Power Query, modelado y creación de informes y paneles interactivos.",
+            date: t.certifications.december,
             icon: <BarChart3 size={24} />
         },
         {
-            title: "Métodos estadísticos en data analytics",
+            ...t.certifications.statistics,
             issuer: "Accenture",
-            date: "Dic. 2026",
-            description: "Estadística descriptiva, distribuciones de probabilidad, intervalos de confianza, contraste de hipótesis, correlación y regresión.",
+            date: t.certifications.december,
             icon: <LineChart size={24} />
         },
         {
-            title: "Domina la IA con Gemini",
+            ...t.certifications.gemini,
             issuer: "Santander Open Academy",
-            date: "Dic. 2026",
-            description: "Ingeniería de prompts, síntesis de información y herramientas de Google Gemini como Deep Research, Canvas y NotebookLM.",
+            date: t.certifications.december,
             icon: <BrainCircuit size={24} />
         },
         {
-            title: "Uso responsable de la IA generativa",
+            ...t.certifications.responsibleAi,
             issuer: "Accenture",
             date: "",
-            description: "Aplicación ética y segura de la IA generativa, evaluación crítica de resultados y mitigación de riesgos.",
             icon: <ShieldCheck size={24} />
         }
     ];
@@ -44,17 +42,17 @@ const Certifications = () => {
                     className="text-center mb-16"
                 >
                     <h2 className="text-4xl md:text-5xl font-bold mb-4 text-light">
-                        Mis <span className="text-primary">Certificaciones</span>
+                        {t.certifications.title[0]} <span className="text-primary">{t.certifications.title[1]}</span>
                     </h2>
                     <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-                        Formación complementaria en datos, Business Intelligence e inteligencia artificial.
+                        {t.certifications.intro}
                     </p>
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
                     {certifications.map((cert, index) => (
                         <motion.div
-                            key={cert.title}
+                            key={index}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -77,7 +75,7 @@ const Certifications = () => {
 
                 <div className="text-center mt-12">
                     <a href="https://www.linkedin.com/in/miranda-guerra-893256375/details/certifications/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1 group">
-                        Ver certificados en LinkedIn <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
+                        {t.certifications.more} <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>
             </div>

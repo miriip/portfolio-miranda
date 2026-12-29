@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const Header = () => {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -15,11 +18,11 @@ const Header = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Sobre mí', href: '#about' },
-        { name: 'Experiencia', href: '#experience' },
-        { name: 'Proyectos', href: '#projects' },
-        { name: 'Certificaciones', href: '#certifications' },
-        { name: 'Contacto', href: '#contact' },
+        { name: t.nav.about, href: '#about' },
+        { name: t.nav.experience, href: '#experience' },
+        { name: t.nav.projects, href: '#projects' },
+        { name: t.nav.certifications, href: '#certifications' },
+        { name: t.nav.contact, href: '#contact' },
     ];
 
     return (
@@ -34,32 +37,36 @@ const Header = () => {
                     Portfolio
                 </a>
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-5 lg:gap-8">
-                    <ul className="flex space-x-5 lg:space-x-8 text-sm font-medium text-light/80">
-                        {navLinks.map((link) => (
-                            <li key={link.name}>
-                                <a href={link.href} className="hover:text-primary transition-colors hover:scale-105 transform inline-block">
-                                    {link.name}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="flex items-center gap-4 pl-5 lg:pl-8 border-l border-white/10">
-                        <SocialLink href="https://github.com/miriip" label="GitHub" icon={<Github size={18} />} />
-                        <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" label="LinkedIn" icon={<Linkedin size={18} />} />
-                    </div>
-                </nav>
+                <div className="flex items-center gap-4 lg:gap-6">
+                    {/* Desktop Nav */}
+                    <nav className="hidden lg:flex items-center gap-8">
+                        <ul className="flex space-x-8 text-sm font-medium text-light/80">
+                            {navLinks.map((link) => (
+                                <li key={link.href}>
+                                    <a href={link.href} className="hover:text-primary transition-colors hover:scale-105 transform inline-block">
+                                        {link.name}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="flex items-center gap-4 pl-8 border-l border-white/10">
+                            <SocialLink href="https://github.com/miriip" label="GitHub" icon={<Github size={18} />} />
+                            <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" label="LinkedIn" icon={<Linkedin size={18} />} />
+                        </div>
+                    </nav>
 
-                {/* Mobile Menu Button */}
-                <button
-                    className="md:hidden text-light hover:text-primary transition-colors"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
-                    aria-expanded={isOpen}
-                >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
+                    <LanguageSwitcher />
+
+                    {/* Mobile Menu Button */}
+                    <button
+                        className="lg:hidden text-light hover:text-primary transition-colors"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+                        aria-expanded={isOpen}
+                    >
+                        {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Nav */}
@@ -69,12 +76,12 @@ const Header = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-dark border-b border-primary/20 overflow-hidden"
+                        className="lg:hidden bg-dark border-b border-primary/20 overflow-hidden"
                     >
                         <div className="container mx-auto px-4 py-8 flex flex-col gap-6">
                             {navLinks.map((link) => (
                                 <a
-                                    key={link.name}
+                                    key={link.href}
                                     href={link.href}
                                     className="text-lg font-medium text-light/90 hover:text-primary transition-colors pl-4 border-l-2 border-transparent hover:border-primary"
                                     onClick={() => setIsOpen(false)}

@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Hero = () => {
+    const { t } = useLanguage();
     return (
-        <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden text-light">
+        <section id="hero" className="min-h-screen pt-24 pb-16 md:py-0 flex items-center justify-center relative overflow-hidden text-light">
             <div className="container mx-auto px-4 relative z-10 text-center">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -11,7 +13,7 @@ const Hero = () => {
                     transition={{ duration: 0.8 }}
                 >
                     <h2 className="text-xl md:text-2xl font-medium text-primary mb-4 tracking-wide uppercase">
-                        Hola, soy
+                        {t.hero.greeting}
                     </h2>
 
                     <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
@@ -21,11 +23,11 @@ const Hero = () => {
                     </h1>
 
                     <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-                        <span className="text-white font-semibold">Analista Programadora</span>
+                        <span className="text-white font-semibold">{t.hero.role}</span>
                         <br />
-                        Desarrollo de software <span className="text-primary">&</span> Data / BI
+                        {t.hero.focus[0]} <span className="text-primary">&</span> {t.hero.focus[1]}
                         <br />
-                        Estudiante avanzada de Ingeniería en Informática
+                        {t.hero.studies}
                     </p>
 
                     <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -33,13 +35,13 @@ const Hero = () => {
                             href="#projects"
                             className="bg-primary hover:brightness-110 text-dark px-8 py-3 rounded-full font-semibold transition-all shadow-lg shadow-primary/25 transform hover:scale-105"
                         >
-                            Ver Proyectos
+                            {t.hero.projectsButton}
                         </a>
                         <a
                             href="#contact"
                             className="border border-gray-600 hover:border-light text-gray-300 hover:text-white px-8 py-3 rounded-full font-semibold transition-all hover:bg-white/5"
                         >
-                            Contactar
+                            {t.hero.contactButton}
                         </a>
                     </div>
 
@@ -55,9 +57,9 @@ const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1, duration: 1 }}
-                className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
+                className="hidden md:block absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
             >
-                <a href="#about" aria-label="Ir a Sobre mí" className="text-gray-500 hover:text-white transition-colors">
+                <a href="#about" aria-label={t.hero.scrollDown} className="text-gray-500 hover:text-white transition-colors">
                     <ArrowDown size={32} />
                 </a>
             </motion.div>

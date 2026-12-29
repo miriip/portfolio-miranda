@@ -27,6 +27,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* En coreano, no corta las palabras por la mitad */
+:lang(ko) {
+  word-break: keep-all;
+}
+
 /* Deja aire para el menú fijo al saltar a una sección */
 section[id] {
   scroll-margin-top: 4rem;

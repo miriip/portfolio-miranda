@@ -1,14 +1,15 @@
 import { Mail, Linkedin, Github } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Contact = () => {
+    const { t } = useLanguage();
     return (
         <section id="contact" className="py-24 text-light relative">
             <div className="container mx-auto px-6 text-center">
-                <h2 className="text-4xl md:text-5xl font-bold mb-8"><span className="text-primary">Contáctame</span></h2>
+                <h2 className="text-4xl md:text-5xl font-bold mb-8"><span className="text-primary">{t.contact.title}</span></h2>
 
                 <p className="mb-12 text-lg text-gray-300 max-w-2xl mx-auto">
-                    ¿Buscas a alguien para tu equipo de datos, BI o desarrollo, o quieres colaborar en un proyecto?
-                    ¡Envíame un mensaje directo o contáctame por redes!
+                    {t.contact.text}
                 </p>
 
                 {/* Contenedor de los botones */}

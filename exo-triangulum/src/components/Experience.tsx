@@ -1,40 +1,14 @@
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Sparkles } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const Experience = () => {
+    const { t } = useLanguage();
     const items = [
-        {
-            title: "Bootcamp Crisalis, 9.ª edición",
-            place: "Finnegans",
-            period: "Nov. 2026 - Actualidad",
-            description: "Programa intensivo de desarrollo de software empresarial. Trabajo con Python, SQL y CSS, modelado de procesos de negocio con BPMN, integración de herramientas de inteligencia artificial y resolución de desafíos en equipo con Design Thinking.",
-            tags: ["Python", "SQL", "BPMN", "IA", "Design Thinking"],
-            icon: <Briefcase size={20} />
-        },
-        {
-            title: "Programa de Becas Universitarias",
-            place: "Fundación Pampa Energía y Fundación Pescar",
-            period: "2026",
-            description: "Becaria seleccionada. Formación en comunicación efectiva, trabajo en equipo, liderazgo, organización y preparación para el ámbito profesional.",
-            tags: ["Comunicación", "Trabajo en equipo", "Liderazgo"],
-            icon: <Sparkles size={20} />
-        },
-        {
-            title: "Analista Programadora",
-            place: "Universidad Nacional Arturo Jauretche (UNAJ)",
-            period: "2023 - 2026",
-            description: "Título intermedio de Ingeniería en Informática. Programación, algoritmos y estructuras de datos, bases de datos, ingeniería de software, sistemas operativos y redes.",
-            tags: [],
-            icon: <GraduationCap size={20} />
-        },
-        {
-            title: "Ingeniería en Informática",
-            place: "Universidad Nacional Arturo Jauretche (UNAJ)",
-            period: "2023 - Actualidad",
-            description: "Carrera en curso, etapa avanzada, con orientación hacia Data Analytics, Business Intelligence y Product Analytics.",
-            tags: [],
-            icon: <GraduationCap size={20} />
-        }
+        { ...t.experience.crisalis, icon: <Briefcase size={20} /> },
+        { ...t.experience.scholarship, icon: <Sparkles size={20} /> },
+        { ...t.experience.analyst, icon: <GraduationCap size={20} /> },
+        { ...t.experience.engineering, icon: <GraduationCap size={20} /> },
     ];
 
     return (
@@ -47,13 +21,13 @@ const Experience = () => {
                     transition={{ duration: 0.6 }}
                     className="text-4xl md:text-5xl font-bold mb-16 text-center text-light"
                 >
-                    Experiencia y <span className="text-primary">Formación</span>
+                    {t.experience.title[0]} <span className="text-primary">{t.experience.title[1]}</span>
                 </motion.h2>
 
                 <ol className="max-w-3xl mx-auto relative border-l border-primary/20 space-y-10 ml-5 md:ml-auto">
-                    {items.map((item) => (
+                    {items.map((item, index) => (
                         <motion.li
-                            key={item.title}
+                            key={index}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
