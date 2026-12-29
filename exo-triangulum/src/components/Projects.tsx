@@ -51,7 +51,7 @@ const Projects = () => {
                 code: "https://github.com/miriip/TP_Restaurante"
             },
             icon: <Utensils size={48} />,
-            gradient: "from-secondary/90 to-primary/90"
+            gradient: "from-[#ffc0cb]/90 to-[#ffb6c1]/90"
         },
         {
             ...t.projects.nimbus,
@@ -91,7 +91,7 @@ const Projects = () => {
                     <h2 className="text-4xl md:text-5xl font-bold mb-4 text-light">
                         {t.projects.title[0]} <span className="text-primary">{t.projects.title[1]}</span>
                     </h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+                    <p className="text-muted max-w-2xl mx-auto text-lg">
                         {t.projects.intro}
                     </p>
                 </motion.div>
@@ -107,17 +107,17 @@ const Projects = () => {
                         <motion.div
                             key={index}
                             variants={item}
-                            className="group first:md:col-span-2 bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col"
+                            className="group first:md:col-span-2 bg-surface rounded-2xl overflow-hidden border border-line hover:border-primary/50 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 flex flex-col"
                         >
                             {/* Cabecera con Gradiente */}
-                            <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
+                            <div className={`project-cover h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
                                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500" />
                                 {project.status && (
                                     <span className="absolute top-4 right-4 z-10 text-xs font-medium px-3 py-1 rounded-full bg-black/50 text-white border border-white/20">
                                         {project.status}
                                     </span>
                                 )}
-                                <div className="text-white/30 group-hover:text-white/90 group-hover:scale-110 transition-all duration-500 transform">
+                                <div className="text-white/30 group-hover:text-white/90 group-hover:scale-125 group-hover:-rotate-6 transition-all duration-500">
                                     {project.icon}
                                 </div>
                             </div>
@@ -128,30 +128,30 @@ const Projects = () => {
                                         {project.title}
                                     </h3>
                                     {/* Subtítulo técnico */}
-                                    <p className="text-primary/80 font-medium text-sm mb-3 uppercase tracking-wider">
+                                    <p className="text-primary font-medium text-sm mb-3 uppercase tracking-wider">
                                         {project.subtitle}
                                     </p>
                                 </div>
 
-                                <p className="text-gray-400 mb-6 leading-relaxed flex-1 text-sm md:text-base">
+                                <p className="text-muted mb-6 leading-relaxed flex-1 text-sm md:text-base">
                                     {project.description}
                                 </p>
 
                                 <div className="flex flex-wrap gap-2 mb-8">
                                     {project.tags.map(tag => (
-                                        <span key={tag} className="text-xs font-medium px-3 py-1 bg-black/40 text-gray-300 rounded-full border border-white/10 hover:border-primary/30 transition-colors">
+                                        <span key={tag} className="text-xs font-medium px-3 py-1 bg-chip text-body rounded-full border border-line hover:border-primary/30 transition-colors">
                                             {tag}
                                         </span>
                                     ))}
                                 </div>
 
-                                <div className="flex items-center gap-4 mt-auto pt-6 border-t border-white/5">
+                                <div className="flex items-center gap-4 mt-auto pt-6 border-t border-line">
                                     {project.links.demo && (
                                         <a
                                             href={project.links.demo}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-2 text-white hover:text-primary font-medium transition-colors text-sm bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10"
+                                            className="flex items-center gap-2 text-light hover:text-primary font-medium transition-colors text-sm bg-surface px-4 py-2 rounded-lg hover:bg-surface-hover"
                                         >
                                             <Globe size={16} /> {t.projects.live}
                                         </a>
@@ -161,7 +161,7 @@ const Projects = () => {
                                             href={project.links.code}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-2 text-white hover:text-primary font-medium transition-colors text-sm bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10"
+                                            className="flex items-center gap-2 text-light hover:text-primary font-medium transition-colors text-sm bg-surface px-4 py-2 rounded-lg hover:bg-surface-hover"
                                         >
                                             <Github size={16} /> {t.projects.code}
                                         </a>
@@ -173,7 +173,7 @@ const Projects = () => {
                 </motion.div>
 
                 <div className="text-center mt-16">
-                    <a href="https://github.com/miriip" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1 group">
+                    <a href="https://github.com/miriip" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1 group">
                         {t.projects.more} <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>

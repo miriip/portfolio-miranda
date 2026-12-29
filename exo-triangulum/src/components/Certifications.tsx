@@ -44,7 +44,7 @@ const Certifications = () => {
                     <h2 className="text-4xl md:text-5xl font-bold mb-4 text-light">
                         {t.certifications.title[0]} <span className="text-primary">{t.certifications.title[1]}</span>
                     </h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+                    <p className="text-muted max-w-2xl mx-auto text-lg">
                         {t.certifications.intro}
                     </p>
                 </motion.div>
@@ -57,24 +57,24 @@ const Certifications = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="flex gap-5 bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-primary/50 transition-colors duration-300"
+                            className="group flex gap-5 bg-surface p-6 rounded-2xl border border-line hover:border-primary/50 transition-[translate,border-color] hover:-translate-y-1 duration-300"
                         >
-                            <span className="shrink-0 w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                            <span className="shrink-0 w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
                                 {cert.icon}
                             </span>
                             <div>
                                 <h3 className="text-lg font-bold text-light">{cert.title}</h3>
-                                <p className="text-primary/80 font-medium text-sm mb-3">
+                                <p className="text-primary font-medium text-sm mb-3">
                                     {cert.issuer}{cert.date && ` · ${cert.date}`}
                                 </p>
-                                <p className="text-gray-400 text-sm leading-relaxed">{cert.description}</p>
+                                <p className="text-muted text-sm leading-relaxed">{cert.description}</p>
                             </div>
                         </motion.div>
                     ))}
                 </div>
 
                 <div className="text-center mt-12">
-                    <a href="https://www.linkedin.com/in/miranda-guerra-893256375/details/certifications/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1 group">
+                    <a href="https://www.linkedin.com/in/miranda-guerra-893256375/details/certifications/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1 group">
                         {t.certifications.more} <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>

@@ -5,7 +5,43 @@
   --color-secondary: #ffc0cb;
   --color-dark: #000000;
   --color-light: #ffffff;
+  --color-body: #d1d5dc;
+  --color-muted: #99a1af;
+  --color-surface: rgb(255 255 255 / 0.05);
+  --color-surface-hover: rgb(255 255 255 / 0.1);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-chip: rgb(0 0 0 / 0.4);
   --font-sans: "Inter", sans-serif;
+}
+
+/* Colores de las luces del fondo */
+:root {
+  color-scheme: dark;
+  --aurora-1: rgb(255 182 193 / 0.24);
+  --aurora-2: rgb(255 192 203 / 0.2);
+  --aurora-3: rgb(190 80 125 / 0.16);
+  --sparkle: rgb(255 192 203 / 0.7);
+  --shimmer: #ffffff;
+}
+
+/* Modo claro: mismos nombres de color, otros valores */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #a52353;
+  --color-secondary: #c73a72;
+  --color-dark: #fff5f8;
+  --color-light: #33101f;
+  --color-body: #563444;
+  --color-muted: #76505f;
+  --color-surface: rgb(255 255 255 / 0.65);
+  --color-surface-hover: rgb(255 214 226 / 0.9);
+  --color-line: rgb(165 35 83 / 0.18);
+  --color-chip: rgb(255 228 236 / 0.8);
+  --aurora-1: rgb(255 160 185 / 0.5);
+  --aurora-2: rgb(255 190 170 / 0.42);
+  --aurora-3: rgb(214 160 240 / 0.34);
+  --sparkle: rgb(214 80 130 / 0.45);
+  --shimmer: #ff8fb3;
 }
 
 /* Configuraciones base */
@@ -49,21 +85,21 @@ section[id] {
 .aurora-1 {
   top: -40vmax;
   left: -30vmax;
-  background: radial-gradient(circle, rgb(255 182 193 / 0.24), transparent 65%);
+  background: radial-gradient(circle, var(--aurora-1), transparent 65%);
   animation: aurora-1 26s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
   right: -30vmax;
   bottom: -40vmax;
-  background: radial-gradient(circle, rgb(255 192 203 / 0.2), transparent 65%);
+  background: radial-gradient(circle, var(--aurora-2), transparent 65%);
   animation: aurora-2 32s ease-in-out infinite alternate;
 }
 
 .aurora-3 {
   top: 10vh;
   left: 20vw;
-  background: radial-gradient(circle, rgb(190 80 125 / 0.16), transparent 60%);
+  background: radial-gradient(circle, var(--aurora-3), transparent 60%);
   animation: aurora-3 38s ease-in-out infinite alternate;
 }
 
@@ -88,7 +124,106 @@ section[id] {
   }
 }
 
+/* Puntitos de luz que suben despacio */
+.sparkle {
+  position: absolute;
+  bottom: -2vh;
+  border-radius: 50%;
+  background: var(--sparkle);
+  opacity: 0;
+  animation: sparkle-rise linear infinite;
+}
+
+@keyframes sparkle-rise {
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: translate(6vw, -105vh);
+  }
+}
+
+/* Luz que sigue al mouse */
+.cursor-glow {
+  position: absolute;
+  top: -250px;
+  left: -250px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--aurora-1), transparent 65%);
+}
+
+/* Brillo que recorre el nombre */
+.name-shimmer {
+  background-image: linear-gradient(100deg, var(--color-primary) 40%, var(--shimmer) 50%, var(--color-secondary) 60%);
+  background-size: 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: name-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes name-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  60%,
+  to {
+    background-position: 0% 0;
+  }
+}
+
+/* Línea que aparece bajo los links del menú */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-primary);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.3s ease;
+}
+
+.nav-link:hover::after {
+  scale: 1 1;
+}
+
+/* El gradiente de cada proyecto se desplaza al pasar el mouse */
+.project-cover {
+  background-size: 180% 180%;
+  background-position: 0% 0%;
+  transition: background-position 0.8s ease;
+}
+
+.group:hover .project-cover {
+  background-position: 100% 100%;
+}
+
+/* Cambio de tema: el nuevo se abre en círculo desde el botón */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .cursor-glow {
+    display: none;
+  }
+
+  .name-shimmer {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

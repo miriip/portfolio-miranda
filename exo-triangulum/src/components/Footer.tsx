@@ -15,10 +15,10 @@ const Footer = () => {
                     <SocialLink href="mailto:guerra.mirandamg@gmail.com" label="Email" icon={<Mail size={22} />} />
                 </div>
 
-                <p className="text-light/40 text-sm flex flex-wrap items-center justify-center gap-2">
+                <p className="text-muted text-sm flex flex-wrap items-center justify-center gap-2">
                     &copy; {new Date().getFullYear()} {t.footer.builtWith}
                     <Flame size={14} className="text-primary animate-pulse" fill="currentColor" />
-                    {t.footer.by} <span className="text-light/80 font-medium">Miranda Julieta Guerra</span>.
+                    {t.footer.by} <span className="text-body font-medium">Miranda Julieta Guerra</span>.
                 </p>
             </div>
 
@@ -34,7 +34,7 @@ const SocialLink = ({ href, label, icon }: { href: string; label: string; icon: 
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label}
-        className="text-light/50 hover:text-primary hover:bg-primary/10 p-3 rounded-full transition-all duration-300 hover:-translate-y-1"
+        className="text-muted hover:text-primary hover:bg-primary/10 p-3 rounded-full transition-all duration-300 hover:-translate-y-1"
     >
         {icon}
     </a>

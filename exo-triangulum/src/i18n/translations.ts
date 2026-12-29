@@ -24,6 +24,8 @@ const es = {
         openMenu: "Abrir menú",
         closeMenu: "Cerrar menú",
         language: "Idioma",
+        lightMode: "Modo claro",
+        darkMode: "Modo oscuro",
     },
     hero: {
         greeting: "Hola, soy",
@@ -167,6 +169,8 @@ const en: Translation = {
         openMenu: "Open menu",
         closeMenu: "Close menu",
         language: "Language",
+        lightMode: "Light mode",
+        darkMode: "Dark mode",
     },
     hero: {
         greeting: "Hi, I'm",
@@ -308,6 +312,8 @@ const pt: Translation = {
         openMenu: "Abrir menu",
         closeMenu: "Fechar menu",
         language: "Idioma",
+        lightMode: "Modo claro",
+        darkMode: "Modo escuro",
     },
     hero: {
         greeting: "Olá, eu sou",
@@ -449,6 +455,8 @@ const zh: Translation = {
         openMenu: "打开菜单",
         closeMenu: "关闭菜单",
         language: "语言",
+        lightMode: "浅色模式",
+        darkMode: "深色模式",
     },
     hero: {
         greeting: "你好，我是",
@@ -590,6 +598,8 @@ const ko: Translation = {
         openMenu: "메뉴 열기",
         closeMenu: "메뉴 닫기",
         language: "언어",
+        lightMode: "라이트 모드",
+        darkMode: "다크 모드",
     },
     hero: {
         greeting: "안녕하세요, 저는",

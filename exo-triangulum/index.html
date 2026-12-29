@@ -12,6 +12,12 @@
   <meta property="og:url" content="https://portfolio-miranda-xi.vercel.app/" />
   <meta property="og:title" content="Miranda Julieta Guerra | Desarrollo de software & Data/BI" />
   <meta property="og:description" content="Proyectos, experiencia y certificaciones en desarrollo de software, datos y Business Intelligence." />
+  <script>
+    // Aplica el tema guardado antes de mostrar la página, para que no parpadee
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* sin almacenamiento: queda el modo oscuro */ }
+  </script>
 </head>
 
 <body>

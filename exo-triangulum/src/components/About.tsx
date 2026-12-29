@@ -42,14 +42,14 @@ const About = () => {
                     </h2>
 
                     <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
+                        <div className="space-y-6 text-lg text-body leading-relaxed">
                             {t.about.paragraphs.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
                         </div>
 
                         {/* Caja de habilidades (Stack) */}
-                        <div className="bg-white/5 p-8 rounded-2xl border border-white/10 shadow-xl backdrop-blur-sm">
+                        <div className="bg-surface p-8 rounded-2xl border border-line shadow-xl backdrop-blur-sm">
                             <h3 className="text-2xl font-semibold mb-6 text-primary flex items-center gap-2">
                                 <Terminal className="text-secondary" />
                                 {t.about.stackTitle}
@@ -57,7 +57,7 @@ const About = () => {
                             <div className="space-y-6">
                                 {skillGroups.map((group, groupIndex) => (
                                     <div key={groupIndex}>
-                                        <h4 className="flex items-center gap-2 text-sm font-medium text-gray-400 mb-3">
+                                        <h4 className="flex items-center gap-2 text-sm font-medium text-muted mb-3">
                                             <span className="text-secondary">{group.icon}</span>
                                             {group.title}
                                         </h4>
@@ -69,7 +69,7 @@ const About = () => {
                                                     whileInView={{ opacity: 1, scale: 1 }}
                                                     viewport={{ once: true }}
                                                     transition={{ delay: index * 0.05 }}
-                                                    className="bg-black/40 hover:bg-primary/20 border border-white/10 hover:border-primary/50 px-3 py-1.5 rounded-lg transition-colors cursor-default font-medium text-gray-200 text-sm"
+                                                    className="bg-chip hover:bg-primary/20 border border-line hover:border-primary/50 px-3 py-1.5 rounded-lg transition-colors cursor-default font-medium text-body text-sm"
                                                 >
                                                     {skill}
                                                 </motion.span>
