@@ -22,3 +22,73 @@ h1 {
   font-size: 3.2em;
   line-height: 1.1;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Deja aire para el menú fijo al saltar a una sección */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* Fondo animado: solo se anima transform, así no pesa al hacer scroll */
+.aurora {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aurora-1 {
+  top: -40vmax;
+  left: -30vmax;
+  background: radial-gradient(circle, rgb(255 182 193 / 0.24), transparent 65%);
+  animation: aurora-1 26s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  right: -30vmax;
+  bottom: -40vmax;
+  background: radial-gradient(circle, rgb(255 192 203 / 0.2), transparent 65%);
+  animation: aurora-2 32s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  top: 10vh;
+  left: 20vw;
+  background: radial-gradient(circle, rgb(190 80 125 / 0.16), transparent 60%);
+  animation: aurora-3 38s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-1 {
+  to {
+    transform: translate(35vw, 25vh) scale(1.2);
+  }
+}
+
+@keyframes aurora-2 {
+  to {
+    transform: translate(-35vw, -30vh) scale(1.15);
+  }
+}
+
+@keyframes aurora-3 {
+  from {
+    transform: translate(-25vw, 15vh) scale(0.9);
+  }
+  to {
+    transform: translate(25vw, -20vh) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aurora {
+    animation: none;
+  }
+}

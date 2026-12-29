@@ -15,9 +15,11 @@ const Header = () => {
     }, []);
 
     const navLinks = [
-        { name: 'About', href: '#about' },
-        { name: 'Projects', href: '#projects' },
-        { name: 'Contact', href: '#contact' },
+        { name: 'Sobre mí', href: '#about' },
+        { name: 'Experiencia', href: '#experience' },
+        { name: 'Proyectos', href: '#projects' },
+        { name: 'Certificaciones', href: '#certifications' },
+        { name: 'Contacto', href: '#contact' },
     ];
 
     return (
@@ -33,8 +35,8 @@ const Header = () => {
                 </a>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
-                    <ul className="flex space-x-8 text-sm font-medium text-light/80">
+                <nav className="hidden md:flex items-center gap-5 lg:gap-8">
+                    <ul className="flex space-x-5 lg:space-x-8 text-sm font-medium text-light/80">
                         {navLinks.map((link) => (
                             <li key={link.name}>
                                 <a href={link.href} className="hover:text-primary transition-colors hover:scale-105 transform inline-block">
@@ -43,9 +45,9 @@ const Header = () => {
                             </li>
                         ))}
                     </ul>
-                    <div className="flex items-center gap-4 pl-8 border-l border-white/10">
-                        <SocialLink href="https://github.com/miriip" icon={<Github size={18} />} />
-                        <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" icon={<Linkedin size={18} />} />
+                    <div className="flex items-center gap-4 pl-5 lg:pl-8 border-l border-white/10">
+                        <SocialLink href="https://github.com/miriip" label="GitHub" icon={<Github size={18} />} />
+                        <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" label="LinkedIn" icon={<Linkedin size={18} />} />
                     </div>
                 </nav>
 
@@ -53,6 +55,8 @@ const Header = () => {
                 <button
                     className="md:hidden text-light hover:text-primary transition-colors"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+                    aria-expanded={isOpen}
                 >
                     {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
@@ -79,9 +83,9 @@ const Header = () => {
                                 </a>
                             ))}
                             <div className="flex gap-6 pt-6 border-t border-white/10 justify-center">
-                                <SocialLink href="https://github.com/miriip" icon={<Github size={20} />} />
-                                <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" icon={<Linkedin size={20} />} />
-                                <SocialLink href="mailto:guerra.mirandamg@gmail.com" icon={<Mail size={20} />} />
+                                <SocialLink href="https://github.com/miriip" label="GitHub" icon={<Github size={20} />} />
+                                <SocialLink href="https://www.linkedin.com/in/miranda-guerra-893256375" label="LinkedIn" icon={<Linkedin size={20} />} />
+                                <SocialLink href="mailto:guerra.mirandamg@gmail.com" label="Email" icon={<Mail size={20} />} />
                             </div>
                         </div>
                     </motion.div>
@@ -91,15 +95,16 @@ const Header = () => {
     );
 };
 
-const SocialLink = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
+const SocialLink = ({ href, label, icon }: { href: string; label: string; icon: React.ReactNode }) => (
     <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={label}
         className="text-light/60 hover:text-primary transition-colors hover:-translate-y-0.5 transform duration-300"
     >
         {icon}
     </a>
 );
 
-export default Header;
+export default Header;

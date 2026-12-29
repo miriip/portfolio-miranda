@@ -1,16 +1,38 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Music, Coffee, Utensils, Globe, Palette } from 'lucide-react';
+import { ExternalLink, Github, Music, Coffee, Utensils, Globe, Palette, PawPrint } from 'lucide-react';
+
+interface Project {
+    title: string;
+    subtitle: string;
+    description: string;
+    tags: string[];
+    links: { code?: string; demo?: string };
+    icon: React.ReactNode;
+    gradient: string;
+    status?: string;
+}
 
 const Projects = () => {
-    const projects = [
+    const projects: Project[] = [
+        {
+            title: "PetBridge",
+            subtitle: "Plataforma híbrida para mascotas perdidas",
+            description: "Aplicación para reunir mascotas perdidas con sus familias, adaptable a Android y web. Permite publicar mascotas perdidas o encontradas, reportar avistamientos y buscar refugios y veterinarias cercanas en un mapa, con autenticación, almacenamiento de datos y carga de fotos. Proyecto académico en equipo que también tiene versiones web y Android nativa en Kotlin y Jetpack Compose.",
+            tags: ["React Native", "Expo", "TypeScript", "Kotlin", "Jetpack Compose"],
+            links: {
+                demo: "https://petbridge-hibirido.vercel.app"
+            },
+            icon: <PawPrint size={48} />,
+            gradient: "from-rose-400/90 to-rose-900/90",
+            status: "En desarrollo"
+        },
         {
             title: "SoundList",
             subtitle: "Plataforma Social Distribuida (Microservicios)",
-            description: "Arquitectura de Microservicios en la nube que integra Spotify e IA. Resuelve la latencia en el procesamiento de datos utilizando RabbitMQ para delegar tareas asíncronas y garantizar una UX fluida.",
-            tags: [".NET 8", "Microservicios", "RabbitMQ", "Google Cloud", "AI"],
+            description: "Red social para reseñar canciones y álbumes, con integración de Spotify y análisis de sentimiento de las reseñas mediante IA. La arquitectura de microservicios usa RabbitMQ para procesar las tareas pesadas de forma asíncrona sin frenar la experiencia de uso.",
+            tags: [".NET 8", "Microservicios", "RabbitMQ", "PostgreSQL", "Entity Framework", "Google Cloud", "IA"],
             links: {
-                code: "https://github.com/SoundList",
-                demo: "https://soundlist-front-end.vercel.app/HTML/home.html"
+                code: "https://github.com/SoundList"
             },
             icon: <Music size={48} />,
             gradient: "from-violet-500/90 to-violet-900/90"
@@ -65,7 +87,7 @@ const Projects = () => {
     };
 
     return (
-        <section id="projects" className="py-24 bg-dark relative">
+        <section id="projects" className="py-24 relative">
             <div className="container mx-auto px-4">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -78,7 +100,7 @@ const Projects = () => {
                         Proyectos <span className="text-primary">Destacados</span>
                     </h2>
                     <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-                        Proyectos desarrollados durante mi formación académica, aplicando tecnologías modernas para resolver problemas reales.
+                        Aplicaciones web y móviles, desde el diseño de la base de datos hasta la interfaz, la mayoría desarrolladas en equipo durante mi formación.
                     </p>
                 </motion.div>
 
@@ -89,15 +111,20 @@ const Projects = () => {
                     viewport={{ once: true }}
                     className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
                 >
-                    {projects.map((project, index) => (
+                    {projects.map((project) => (
                         <motion.div
-                            key={index}
+                            key={project.title}
                             variants={item}
-                            className="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col"
+                            className="group first:md:col-span-2 bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 flex flex-col"
                         >
                             {/* Cabecera con Gradiente */}
                             <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
                                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500" />
+                                {project.status && (
+                                    <span className="absolute top-4 right-4 z-10 text-xs font-medium px-3 py-1 rounded-full bg-black/50 text-white border border-white/20">
+                                        {project.status}
+                                    </span>
+                                )}
                                 <div className="text-white/30 group-hover:text-white/90 group-hover:scale-110 transition-all duration-500 transform">
                                     {project.icon}
                                 </div>
@@ -137,14 +164,16 @@ const Projects = () => {
                                             <Globe size={16} /> Live
                                         </a>
                                     )}
-                                    <a
-                                        href={project.links.code}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex items-center gap-2 text-white hover:text-primary font-medium transition-colors text-sm bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10"
-                                    >
-                                        <Github size={16} /> Ver Código
-                                    </a>
+                                    {project.links.code && (
+                                        <a
+                                            href={project.links.code}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-2 text-white hover:text-primary font-medium transition-colors text-sm bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10"
+                                        >
+                                            <Github size={16} /> Ver Código
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </motion.div>
@@ -161,4 +190,4 @@ const Projects = () => {
     );
 };
 
-export default Projects;
+export default Projects;
